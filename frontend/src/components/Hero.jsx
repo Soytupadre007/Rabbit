@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Phone, ArrowRight } from "lucide-react";
 
-const HERO_IMG = "/interman_hero.webp?v=4";
+const HERO_IMG = "/interman_hero.webp?v=5";
 
 const HERO_BG =
   "https://customer-assets.emergentagent.com/job_interman-animated/artifacts/qnoovvm1_ChatGPT%20Image%20May%2017%2C%202026%2C%2002_39_52%20PM.png";
@@ -39,12 +39,12 @@ export const Hero = () => {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-[#FFDE00] border-4 border-black rounded-full px-4 py-1.5 shadow-[4px_4px_0px_0px_#000] wobble"
+            className="inline-flex items-center gap-3 bg-[#FFDE00] border-4 border-black rounded-full px-6 py-3 shadow-[5px_5px_0px_0px_#000] wobble"
             data-testid="hero-badge"
           >
-            <Zap className="w-4 h-4" strokeWidth={3} />
-            <span className="font-outfit font-black uppercase text-xs">
-              Internet Manzanillo · #1
+            <Zap className="w-6 h-6" strokeWidth={3} />
+            <span className="font-bebas text-2xl sm:text-3xl uppercase tracking-wide leading-none">
+              El Internet #1 de todo Manzanillo
             </span>
           </motion.div>
 
@@ -147,7 +147,7 @@ export const Hero = () => {
             <img
               src={HERO_IMG}
               alt="Superhéroe Interman"
-              className="w-[22rem] sm:w-[28rem] lg:w-[32rem] h-auto object-contain drop-shadow-[14px_14px_0_rgba(0,0,0,0.9)]"
+              className="w-[22rem] sm:w-[28rem] lg:w-[32rem] h-auto object-contain"
               data-testid="hero-image"
               loading="eager"
             />

@@ -39,13 +39,13 @@ export const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-between">
         <button
           onClick={() => scrollTo("inicio")}
-          className="flex items-center gap-2 group"
+          className="flex items-center gap-2 group bg-black rounded-xl border-4 border-black p-1.5 shadow-[3px_3px_0px_0px_#FFDE00]"
           data-testid="logo-button"
         >
           <img
-            src="/interman_logo.webp?v=2"
+            src="/interman_logo.webp?v=4"
             alt="Interman · Internet Manzanillo"
-            className="h-16 sm:h-20 w-auto group-hover:scale-105 transition-transform"
+            className="h-12 sm:h-14 w-auto group-hover:scale-105 transition-transform"
           />
         </button>
 
