@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 
 // Image natural size: 1672 x 941
 const TOWER = { x: 1040, y: 78 };
-// 6 antenna receivers — fine-tuned positions
 const ANTENNAS = [
   { x: 478, y: 432 },
   { x: 632, y: 410 },
@@ -13,13 +12,26 @@ const ANTENNAS = [
   { x: 1528, y: 432 },
 ];
 
+// Vertical gradients sampled from the image's left and right edges
+const LEFT_GRADIENT =
+  "linear-gradient(to bottom, #000746 0%, #000a50 12%, #000d56 22%, #001557 45%, #00174f 62%, #020f3f 80%, #010429 100%)";
+const RIGHT_GRADIENT =
+  "linear-gradient(to bottom, #3d58f3 0%, #ffffff 10%, #afc2ff 22%, #214e9c 42%, #3d2f4f 60%, #020b33 80%, #020626 100%)";
+
 export const Benefits = () => (
   <section
     id="beneficios"
-    className="relative bg-[#050b2e] flex justify-center"
+    className="relative flex justify-center overflow-hidden"
     data-testid="benefits-section"
   >
-    <div className="relative w-full max-w-[1500px]">
+    {/* Left fill that blends with image left edge */}
+    <div
+      className="hidden md:block flex-1 max-w-[400px]"
+      style={{ background: LEFT_GRADIENT }}
+      aria-hidden="true"
+    />
+
+    <div className="relative w-full max-w-[1500px] flex-shrink-0">
       <img
         src="/benefits_bg.webp?v=2"
         alt="Superando Barreras · Beneficios Interman"
@@ -43,7 +55,6 @@ export const Benefits = () => (
           </radialGradient>
         </defs>
 
-        {/* Pulsing glow at tower tip */}
         <motion.circle
           cx={TOWER.x}
           cy={TOWER.y}
@@ -53,7 +64,6 @@ export const Benefits = () => (
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* Faint base rays */}
         {ANTENNAS.map((a, i) => (
           <line
             key={`base-${i}`}
@@ -66,7 +76,6 @@ export const Benefits = () => (
           />
         ))}
 
-        {/* Layer 1: Big bright traveling pulses (slow, long dashes) */}
         {ANTENNAS.map((a, i) => (
           <line
             key={`flow-big-${i}`}
@@ -86,7 +95,6 @@ export const Benefits = () => (
           />
         ))}
 
-        {/* Layer 2: Smaller faster sparks (extra energy) */}
         {ANTENNAS.map((a, i) => (
           <line
             key={`flow-small-${i}`}
@@ -106,7 +114,6 @@ export const Benefits = () => (
           />
         ))}
 
-        {/* Bright burst at each antenna */}
         {ANTENNAS.map((a, i) => (
           <motion.circle
             key={`burst-${i}`}
@@ -126,7 +133,7 @@ export const Benefits = () => (
         ))}
       </svg>
 
-      {/* Floating SUPERANDO BARRERAS logo */}
+      {/* Floating SUPERANDO BARRERAS logo - bigger */}
       <motion.div
         initial={{ opacity: 0, scale: 0.7, x: -50, rotate: -10 }}
         whileInView={{ opacity: 1, scale: 1, x: 0, rotate: 0 }}
@@ -136,7 +143,7 @@ export const Benefits = () => (
         style={{
           top: "2%",
           left: "2%",
-          width: "clamp(140px, 18vw, 290px)",
+          width: "clamp(200px, 26vw, 420px)",
         }}
         data-testid="superando-barreras-logo"
       >
@@ -165,5 +172,12 @@ export const Benefits = () => (
         </motion.div>
       </motion.div>
     </div>
+
+    {/* Right fill that blends with image right edge */}
+    <div
+      className="hidden md:block flex-1 max-w-[400px]"
+      style={{ background: RIGHT_GRADIENT }}
+      aria-hidden="true"
+    />
   </section>
 );
