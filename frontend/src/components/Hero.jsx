@@ -24,9 +24,9 @@ export const Hero = () => {
         aria-hidden="true"
       />
       {/* Black overlay to keep brand color */}
-      <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
       {/* Soft gradient for text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" aria-hidden="true" />
       {/* Background patterns */}
       <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />
       <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#FFDE00] rounded-full border-4 border-black opacity-30 blur-sm" />
@@ -127,7 +127,7 @@ export const Hero = () => {
         </div>
 
         {/* RIGHT - Floating WiFi art with rings */}
-        <div className="relative flex items-center justify-center min-h-[400px]">
+        <div className="relative flex items-center justify-center min-h-[500px] lg:min-h-[600px]">
           {/* WiFi rings */}
           <div className="absolute inset-0 flex items-center justify-center">
             {[0, 0.8, 1.6].map((delay, i) => (
@@ -144,15 +144,13 @@ export const Hero = () => {
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             className="relative z-10"
           >
-            <div className="bg-[#FFDE00] border-4 border-black rounded-3xl p-4 shadow-[12px_12px_0px_0px_#000]">
-              <img
-                src={HERO_IMG}
-                alt="Superhéroe Interman"
-                className="w-72 h-72 sm:w-80 sm:h-80 object-contain"
-                data-testid="hero-image"
-                loading="eager"
-              />
-            </div>
+            <img
+              src={HERO_IMG}
+              alt="Superhéroe Interman"
+              className="w-[22rem] sm:w-[28rem] lg:w-[32rem] h-auto object-contain drop-shadow-[14px_14px_0_rgba(0,0,0,0.9)]"
+              data-testid="hero-image"
+              loading="eager"
+            />
           </motion.div>
 
           {/* Floating speed tag */}
