@@ -190,9 +190,9 @@ export const Contact = () => {
                 data-testid="contact-select-plan"
               >
                 <option value="">Selecciona un plan...</option>
-                <option value="ESCUELA">Plan Escuela - 8 Megas - $350</option>
-                <option value="HOGAR">Plan Hogar - 11 Megas - $400</option>
-                <option value="NEGOCIO">Plan Negocio - 15 Megas - $450</option>
+                <option value="ESCUELA">Plan Escuela - 15 Megas - $350</option>
+                <option value="HOGAR">Plan Hogar - 20 Megas - $400</option>
+                <option value="NEGOCIO">Plan Negocio - 25 Megas - $450</option>
                 <option value="ASESORIA">Solo quiero asesoría</option>
               </select>
             </div>

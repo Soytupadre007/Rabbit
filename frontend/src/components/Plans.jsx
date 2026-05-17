@@ -7,7 +7,7 @@ const PLANS = [
     key: "ESCUELA",
     color: "#00C2FF",
     colorRgb: "0, 194, 255",
-    speed: "8",
+    speed: "15",
     price: "350",
     title: "Internet básico para escolares",
     img: "https://images.unsplash.com/photo-1612299273045-362a39972259?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxoYXBweSUyMHN0dWRlbnQlMjBsYXB0b3B8ZW58MHx8fHwxNzc5MDQ5Nzk2fDA&ixlib=rb-4.1.0&q=85",
@@ -24,7 +24,7 @@ const PLANS = [
     key: "HOGAR",
     color: "#FFD700",
     colorRgb: "255, 215, 0",
-    speed: "11",
+    speed: "20",
     price: "400",
     title: "Ideal para toda la familia",
     img: "https://images.unsplash.com/photo-1758598738092-a7cd486baadd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwzfHxoYXBweSUyMGZhbWlseSUyMGhvbWUlMjBpbnRlcm5ldHxlbnwwfHx8fDE3NzkwNDk3OTV8MA&ixlib=rb-4.1.0&q=85",
@@ -41,7 +41,7 @@ const PLANS = [
     key: "NEGOCIO",
     color: "#FF3D45",
     colorRgb: "255, 61, 69",
-    speed: "15",
+    speed: "25",
     price: "450",
     title: "Para comercios u oficinas",
     img: "https://images.pexels.com/photos/8475169/pexels-photo-8475169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -71,8 +71,11 @@ const PlanContent = ({ plan, i }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ delay: i * 0.15 }}
-    className="absolute inset-0 flex flex-col items-center justify-end px-[2%] pb-[3%] pt-[14%]"
+    whileHover={{ scale: 1.03, y: -8 }}
+    style={{ "--plan-color": plan.color, "--plan-rgb": plan.colorRgb }}
+    className="group absolute inset-0 flex flex-col items-center justify-end px-[2%] pb-[3%] pt-[14%] cursor-pointer transition-all duration-300 rounded-2xl hover:[filter:drop-shadow(0_0_28px_rgba(var(--plan-rgb),0.55))]"
     data-testid={plan.testid}
+    onClick={() => goContact(plan.key)}
   >
     {/* Person photo - circular */}
     <div
@@ -162,8 +165,8 @@ const PlanContent = ({ plan, i }) => (
 
     {/* CTA */}
     <button
-      onClick={() => goContact(plan.key)}
-      className="mt-[3%] w-full font-bebas uppercase tracking-wide rounded-md transition-all hover:scale-105 active:scale-95"
+      onClick={(e) => { e.stopPropagation(); goContact(plan.key); }}
+      className="mt-[3%] w-full font-bebas uppercase tracking-wide rounded-md transition-all duration-200 group-hover:scale-110 group-hover:brightness-110 hover:scale-105 active:scale-95"
       style={{
         backgroundColor: plan.color,
         color: "#000",
