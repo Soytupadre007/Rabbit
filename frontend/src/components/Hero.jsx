@@ -5,6 +5,9 @@ import { Zap, Phone, ArrowRight } from "lucide-react";
 const HERO_IMG =
   "https://static.prod-images.emergentagent.com/jobs/2fdfbe44-8d3a-4d90-a73d-118f14494e8f/images/0e2caab6a616b4b5ca231ac9a5fd2ea3d7884ab4c9b068c547029bdbaa5b8bcb.png";
 
+const HERO_BG =
+  "https://customer-assets.emergentagent.com/job_interman-animated/artifacts/qnoovvm1_ChatGPT%20Image%20May%2017%2C%202026%2C%2002_39_52%20PM.png";
+
 export const Hero = () => {
   const scrollTo = (id) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -15,10 +18,20 @@ export const Hero = () => {
       className="relative pt-28 pb-20 lg:pt-32 lg:pb-28 bg-[#06B6D4] overflow-hidden border-b-4 border-black"
       data-testid="hero-section"
     >
+      {/* Manzanillo background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${HERO_BG})` }}
+        aria-hidden="true"
+      />
+      {/* Cyan tint overlay to keep brand color */}
+      <div className="absolute inset-0 bg-[#06B6D4]/55 mix-blend-multiply" aria-hidden="true" />
+      {/* Soft gradient for text legibility */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#06B6D4]/80 via-[#06B6D4]/40 to-transparent" aria-hidden="true" />
       {/* Background patterns */}
-      <div className="absolute inset-0 dot-pattern opacity-20 pointer-events-none" />
-      <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#FFDE00] rounded-full border-4 border-black opacity-60 blur-sm" />
-      <div className="absolute bottom-10 -left-10 w-48 h-48 bg-[#EF4444] rounded-full border-4 border-black opacity-70" />
+      <div className="absolute inset-0 dot-pattern opacity-15 pointer-events-none" />
+      <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#FFDE00] rounded-full border-4 border-black opacity-40 blur-sm" />
+      <div className="absolute bottom-10 -left-10 w-48 h-48 bg-[#EF4444] rounded-full border-4 border-black opacity-50" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* LEFT */}
