@@ -2,8 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Phone, ArrowRight } from "lucide-react";
 
-const HERO_IMG =
-  "https://static.prod-images.emergentagent.com/jobs/2fdfbe44-8d3a-4d90-a73d-118f14494e8f/images/0e2caab6a616b4b5ca231ac9a5fd2ea3d7884ab4c9b068c547029bdbaa5b8bcb.png";
+const HERO_IMG = "/interman_hero.webp";
 
 const HERO_BG =
   "https://customer-assets.emergentagent.com/job_interman-animated/artifacts/qnoovvm1_ChatGPT%20Image%20May%2017%2C%202026%2C%2002_39_52%20PM.png";
@@ -15,7 +14,7 @@ export const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative pt-28 pb-20 lg:pt-32 lg:pb-28 bg-[#06B6D4] overflow-hidden border-b-4 border-black"
+      className="relative pt-28 pb-20 lg:pt-32 lg:pb-28 bg-black overflow-hidden border-b-4 border-black"
       data-testid="hero-section"
     >
       {/* Manzanillo background photo */}
@@ -24,14 +23,14 @@ export const Hero = () => {
         style={{ backgroundImage: `url(${HERO_BG})` }}
         aria-hidden="true"
       />
-      {/* Cyan tint overlay to keep brand color */}
-      <div className="absolute inset-0 bg-[#06B6D4]/55 mix-blend-multiply" aria-hidden="true" />
+      {/* Black overlay to keep brand color */}
+      <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
       {/* Soft gradient for text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#06B6D4]/80 via-[#06B6D4]/40 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" aria-hidden="true" />
       {/* Background patterns */}
-      <div className="absolute inset-0 dot-pattern opacity-15 pointer-events-none" />
-      <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#FFDE00] rounded-full border-4 border-black opacity-40 blur-sm" />
-      <div className="absolute bottom-10 -left-10 w-48 h-48 bg-[#EF4444] rounded-full border-4 border-black opacity-50" />
+      <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />
+      <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#FFDE00] rounded-full border-4 border-black opacity-30 blur-sm" />
+      <div className="absolute bottom-10 -left-10 w-48 h-48 bg-[#EF4444] rounded-full border-4 border-black opacity-40" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* LEFT */}
@@ -53,23 +52,23 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-bebas text-6xl sm:text-7xl lg:text-8xl text-black mt-6 leading-[0.85]"
+            className="font-bebas text-6xl sm:text-7xl lg:text-8xl text-white mt-6 leading-[0.85]"
             data-testid="hero-title"
           >
             ¿NO TIENES
             <br />
-            <span className="bg-black text-[#FFDE00] px-3 inline-block -rotate-2 mt-2">
+            <span className="bg-[#FFDE00] text-black px-3 inline-block -rotate-2 mt-2">
               INTERNET?
             </span>
             <br />
-            <span className="text-white">¡TE CONECTAMOS!</span>
+            <span className="text-[#EF4444]">¡TE CONECTAMOS!</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="font-outfit text-lg sm:text-xl text-black mt-6 max-w-lg font-medium"
+            className="font-outfit text-lg sm:text-xl text-white/90 mt-6 max-w-lg font-medium"
             data-testid="hero-description"
           >
             Navega a <strong>alta velocidad</strong>, sin límites de descargas y
@@ -134,7 +133,7 @@ export const Hero = () => {
             {[0, 0.8, 1.6].map((delay, i) => (
               <div
                 key={i}
-                className="absolute w-64 h-64 border-4 border-black rounded-full wifi-ring"
+                className="absolute w-64 h-64 border-4 border-[#FFDE00] rounded-full wifi-ring"
                 style={{ animationDelay: `${delay}s` }}
               />
             ))}
@@ -148,9 +147,10 @@ export const Hero = () => {
             <div className="bg-[#FFDE00] border-4 border-black rounded-3xl p-4 shadow-[12px_12px_0px_0px_#000]">
               <img
                 src={HERO_IMG}
-                alt="WiFi Interman"
+                alt="Superhéroe Interman"
                 className="w-72 h-72 sm:w-80 sm:h-80 object-contain"
                 data-testid="hero-image"
+                loading="eager"
               />
             </div>
           </motion.div>
