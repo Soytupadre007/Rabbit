@@ -7,7 +7,7 @@ export const Benefits = () => (
     className="relative bg-[#050b2e]"
     data-testid="benefits-section"
   >
-    <div className="relative w-full max-w-[1600px] mx-auto">
+    <div className="relative w-full">
       <img
         src="/benefits_bg.webp"
         alt="Superando Barreras · Beneficios Interman"
@@ -23,8 +23,8 @@ export const Benefits = () => (
         whileInView={{ opacity: 1, x: 0, rotate: 0 }}
         viewport={{ once: true }}
         animate={{
-          y: [0, -6, 4, -8, 2, 0],
-          x: [0, 3, -2, 4, -3, 0],
+          y: [0, -8, 5, -10, 3, 0],
+          x: [0, 4, -3, 5, -4, 0],
           rotate: [-3, 2, -4, 3, -2, -3],
         }}
         transition={{
@@ -36,7 +36,7 @@ export const Benefits = () => (
         style={{
           top: "1.5%",
           left: "1.5%",
-          width: "clamp(180px, 22vw, 340px)",
+          width: "clamp(220px, 32vw, 560px)",
         }}
         data-testid="superando-barreras-logo"
       />
