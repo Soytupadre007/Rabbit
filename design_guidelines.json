@@ -1,0 +1,132 @@
+{
+  "theme": "LIGHT",
+  "archetype": "Archetype 6: Vibrant Play combined with Neo-Brutalism (Bold Colors, Hard Shadows)",
+  "vibe": "Mexican tropical-tech energy, retro-arcade, fun, animated, vibrant, playful",
+  "typography": {
+    "headings": {
+      "family": "Bebas Neue",
+      "fallback": "sans-serif",
+      "weight": "font-black",
+      "tracking": "tracking-normal",
+      "description": "Used for punchy, high-impact energetic headers. Needs to feel loud and exciting."
+    },
+    "body": {
+      "family": "Outfit",
+      "fallback": "sans-serif",
+      "weight": "font-medium",
+      "description": "Clean, modern, highly legible sans-serif for plans, benefits, and form inputs."
+    },
+    "hierarchy_rules": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl leading-none uppercase",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl leading-tight uppercase",
+      "h3": "text-2xl sm:text-3xl lg:text-4xl uppercase",
+      "body": "text-base sm:text-lg text-slate-800",
+      "small": "text-sm text-slate-600 font-bold"
+    }
+  },
+  "color_palette": {
+    "primary": {
+      "bg": "bg-[#FFDE00]",
+      "text": "text-[#FFDE00]",
+      "hex": "#FFDE00",
+      "name": "Electric Yellow"
+    },
+    "secondary": {
+      "bg": "bg-[#06B6D4]",
+      "text": "text-[#06B6D4]",
+      "hex": "#06B6D4",
+      "name": "Tropical Cyan"
+    },
+    "accent": {
+      "bg": "bg-[#EF4444]",
+      "text": "text-[#EF4444]",
+      "hex": "#EF4444",
+      "name": "Cherry Red"
+    },
+    "neutral": {
+      "black": "bg-[#0A0A0A]",
+      "white": "bg-[#FFFFFF]",
+      "off_white": "bg-[#F8FAFC]",
+      "text_main": "text-[#0A0A0A]"
+    }
+  },
+  "surface_strategies": {
+    "neo_brutalism": {
+      "border": "border-4 border-black",
+      "shadow": "shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]",
+      "shadow_hover": "hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1",
+      "radius": "rounded-2xl",
+      "description": "Every card, button, and input should have a thick black border and a solid black drop shadow that compresses on hover."
+    }
+  },
+  "spacing_layout": {
+    "generous_spacing": "py-24 md:py-32 px-6 md:px-12",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+    "alignment": "Items usually left-aligned, but hero can be asymmetric. Use overlapping elements.",
+    "section_backgrounds": [
+      "Hero: bg-cyan-400 with abstract wave patterns",
+      "Benefits: bg-white with colorful grid items",
+      "Plans: bg-yellow-300",
+      "Coverage & Contact: bg-red-500 text-white"
+    ]
+  },
+  "animations": {
+    "framer_motion_required": true,
+    "effects": {
+      "floating": "Continuous smooth vertical translation for hero images and router equipment (e.g., y: [-10, 10, -10], transition: { duration: 3, repeat: Infinity })",
+      "marquee": "Infinite horizontal scrolling text using react-fast-marquee. '¡CONÉCTATE AL MUNDO! ⚡️ INTERNET RÁPIDO ⚡️'",
+      "hover_wobble": "On card hover, slight rotation (rotate: 2) and scale (scale: 1.02)",
+      "wifi_waves": "Staggered opacity and scale animation on concentric circles to simulate WiFi emitting signals."
+    }
+  },
+  "components_instructions": {
+    "buttons": "Must be neo-brutalist. bg-yellow-300 or bg-white. border-4 border-black. shadow-[4px_4px_0px_0px_#000]. font-bebas text-2xl. transition-all.",
+    "cards": "border-4 border-black, bg-white, shadow-[8px_8px_0px_0px_#000], overflow-hidden. Inner padding p-6 or p-8.",
+    "icons": "Use lucide-react with thick stroke (strokeWidth={3}) or phosphor-icons if installed. Size large (w-12 h-12).",
+    "forms": "Inputs must have border-4 border-black, focus:ring-4 focus:ring-yellow-300 focus:outline-none. Big, chunky text."
+  },
+  "image_urls": {
+    "hero_art": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/2fdfbe44-8d3a-4d90-a73d-118f14494e8f/images/0e2caab6a616b4b5ca231ac9a5fd2ea3d7884ab4c9b068c547029bdbaa5b8bcb.png",
+      "description": "3D playful WiFi art for the hero section",
+      "placement": "Hero Section (Right side or overlapping)"
+    },
+    "manzanillo_art": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/2fdfbe44-8d3a-4d90-a73d-118f14494e8f/images/759363f0e8c065759915f47960180db93df679a4232c9145f407b7c176c0f89b.png",
+      "description": "3D claymorphism town illustration",
+      "placement": "Coverage / Zonas de Cobertura Section"
+    },
+    "equipment_router": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/2fdfbe44-8d3a-4d90-a73d-118f14494e8f/images/748209db59cd7bea8cdae951b2c87c61ec84aa69a47c3d1e848c615d67582c3b.png",
+      "description": "Playful 3D router",
+      "placement": "Equipos / Precios de Antenas Section"
+    },
+    "plan_escuela": {
+      "url": "https://images.unsplash.com/photo-1612299273045-362a39972259?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxoYXBweSUyMHN0dWRlbnQlMjBsYXB0b3B8ZW58MHx8fHwxNzc5MDQ5Nzk2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Student studying",
+      "placement": "Top image for Plan Escuela card"
+    },
+    "plan_hogar": {
+      "url": "https://images.unsplash.com/photo-1758598738092-a7cd486baadd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwzfHxoYXBweSUyMGZhbWlseSUyMGhvbWUlMjBpbnRlcm5ldHxlbnwwfHx8fDE3NzkwNDk3OTV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Family using internet",
+      "placement": "Top image for Plan Hogar card"
+    },
+    "plan_negocio": {
+      "url": "https://images.pexels.com/photos/8475169/pexels-photo-8475169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Small business owner",
+      "placement": "Top image for Plan Negocio card"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use 'react-fast-marquee' for a ticker below the header.",
+    "Implement the 'framer-motion' library for floating animations on the 3D images (Hero and Equipment).",
+    "All cards, inputs, and buttons MUST use the neo-brutalism surface strategy (border-4 border-black with solid #000 shadows).",
+    "Install and use 'Bebas Neue' and 'Outfit' fonts via Google Fonts.",
+    "Build a functional contact form with name, phone, and message using Shadcn UI heavily customized with brutalist styles.",
+    "Include a floating WhatsApp button in the bottom right corner.",
+    "Ensure every interactive element and crucial section has a 'data-testid' attribute (e.g., data-testid='plan-escuela-btn').",
+    "Write all component files with .js/.jsx extensions, NOT .tsx.",
+    "Use lucide-react for playful icons (e.g., Wifi, Zap, Shield, MapPin, Phone) in the benefits section.",
+    "Language must be strictly in Spanish as requested."
+  ]
+}
