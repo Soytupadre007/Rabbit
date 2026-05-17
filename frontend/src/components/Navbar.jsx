@@ -43,7 +43,7 @@ export const Navbar = () => {
           data-testid="logo-button"
         >
           <img
-            src="/interman_logo.webp"
+            src="/interman_logo.webp?v=2"
             alt="Interman · Internet Manzanillo"
             className="h-16 sm:h-20 w-auto group-hover:scale-105 transition-transform"
           />

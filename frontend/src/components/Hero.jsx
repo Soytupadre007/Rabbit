@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Phone, ArrowRight } from "lucide-react";
 
-const HERO_IMG = "/interman_hero.webp?v=3";
+const HERO_IMG = "/interman_hero.webp?v=4";
 
 const HERO_BG =
   "https://customer-assets.emergentagent.com/job_interman-animated/artifacts/qnoovvm1_ChatGPT%20Image%20May%2017%2C%202026%2C%2002_39_52%20PM.png";
@@ -24,9 +24,9 @@ export const Hero = () => {
         aria-hidden="true"
       />
       {/* Black overlay to keep brand color */}
-      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
       {/* Soft gradient for text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent" aria-hidden="true" />
       {/* Background patterns */}
       <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />
       <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#FFDE00] rounded-full border-4 border-black opacity-30 blur-sm" />
