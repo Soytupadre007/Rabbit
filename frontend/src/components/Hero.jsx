@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Phone, ArrowRight } from "lucide-react";
 
-const HERO_IMG = "/interman_hero.webp";
+const HERO_IMG = "/interman_hero.webp?v=2";
 
 const HERO_BG =
   "https://customer-assets.emergentagent.com/job_interman-animated/artifacts/qnoovvm1_ChatGPT%20Image%20May%2017%2C%202026%2C%2002_39_52%20PM.png";
