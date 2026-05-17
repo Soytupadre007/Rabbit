@@ -2,25 +2,25 @@ import React from "react";
 import { motion } from "framer-motion";
 
 // Image natural size: 1672 x 941
-// Tower-top burst location (origin of all rays)
-const TOWER = { x: 985, y: 155 };
-// Antenna receivers (white dots on rooftops)
+// Tower tip (origin of light)
+const TOWER = { x: 1040, y: 80 };
+// Antenna receivers (white boxes on rooftops)
 const ANTENNAS = [
-  { x: 540, y: 510 },
-  { x: 685, y: 525 },
-  { x: 805, y: 530 },
-  { x: 1050, y: 525 },
-  { x: 1280, y: 525 },
-  { x: 1465, y: 520 },
+  { x: 462, y: 446 },
+  { x: 662, y: 422 },
+  { x: 802, y: 443 },
+  { x: 1085, y: 440 },
+  { x: 1346, y: 425 },
+  { x: 1538, y: 454 },
 ];
 
 export const Benefits = () => (
   <section
     id="beneficios"
-    className="relative bg-[#050b2e]"
+    className="relative bg-[#050b2e] flex justify-center"
     data-testid="benefits-section"
   >
-    <div className="relative w-full">
+    <div className="relative w-full max-w-[1500px]">
       <img
         src="/benefits_bg.webp?v=2"
         alt="Superando Barreras · Beneficios Interman"
@@ -39,22 +39,22 @@ export const Benefits = () => (
         <defs>
           <radialGradient id="towerGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="rgba(220,245,255,1)" />
-            <stop offset="40%" stopColor="rgba(140,210,255,0.7)" />
+            <stop offset="40%" stopColor="rgba(140,210,255,0.75)" />
             <stop offset="100%" stopColor="rgba(140,210,255,0)" />
           </radialGradient>
         </defs>
 
-        {/* Pulsing glow at tower origin */}
+        {/* Pulsing glow at tower tip */}
         <motion.circle
           cx={TOWER.x}
           cy={TOWER.y}
-          r={55}
+          r={45}
           fill="url(#towerGlow)"
-          animate={{ r: [50, 75, 50], opacity: [0.7, 1, 0.7] }}
+          animate={{ r: [40, 65, 40], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* Static thin ray base (faint) */}
+        {/* Faint base rays */}
         {ANTENNAS.map((a, i) => (
           <line
             key={`base-${i}`}
@@ -62,12 +62,12 @@ export const Benefits = () => (
             y1={TOWER.y}
             x2={a.x}
             y2={a.y}
-            stroke="rgba(170, 225, 255, 0.18)"
-            strokeWidth={2}
+            stroke="rgba(170, 225, 255, 0.2)"
+            strokeWidth={2.5}
           />
         ))}
 
-        {/* Animated traveling light pulses on each ray */}
+        {/* Animated traveling light pulses */}
         {ANTENNAS.map((a, i) => (
           <line
             key={`flow-${i}`}
@@ -75,19 +75,19 @@ export const Benefits = () => (
             y1={TOWER.y}
             x2={a.x}
             y2={a.y}
-            stroke="rgba(190, 235, 255, 0.95)"
-            strokeWidth={3.5}
+            stroke="rgba(200, 240, 255, 0.95)"
+            strokeWidth={4}
             strokeLinecap="round"
-            strokeDasharray="14 46"
+            strokeDasharray="16 50"
             style={{
               animation: `lightFlow ${1.4 + i * 0.15}s linear infinite`,
               animationDelay: `${i * 0.18}s`,
-              filter: "drop-shadow(0 0 6px rgba(170,225,255,0.95))",
+              filter: "drop-shadow(0 0 8px rgba(170,225,255,1))",
             }}
           />
         ))}
 
-        {/* Bright burst dot at each antenna - pulses when light arrives */}
+        {/* Bright burst at each antenna receiver */}
         {ANTENNAS.map((a, i) => (
           <motion.circle
             key={`burst-${i}`}
@@ -95,19 +95,19 @@ export const Benefits = () => (
             cy={a.y}
             r={6}
             fill="rgba(220, 245, 255, 0.95)"
-            animate={{ r: [4, 10, 4], opacity: [0.6, 1, 0.6] }}
+            animate={{ r: [4, 11, 4], opacity: [0.55, 1, 0.55] }}
             transition={{
               duration: 1.4 + i * 0.15,
               repeat: Infinity,
               delay: i * 0.18,
               ease: "easeInOut",
             }}
-            style={{ filter: "drop-shadow(0 0 8px rgba(170,225,255,1))" }}
+            style={{ filter: "drop-shadow(0 0 10px rgba(170,225,255,1))" }}
           />
         ))}
       </svg>
 
-      {/* Floating SUPERANDO BARRERAS logo - multi-layered animation */}
+      {/* Floating SUPERANDO BARRERAS logo */}
       <motion.div
         initial={{ opacity: 0, scale: 0.5, x: -80, rotate: -20 }}
         whileInView={{ opacity: 1, scale: 1, x: 0, rotate: 0 }}
