@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Menu, X, Wifi } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { id: "inicio", label: "Inicio" },
@@ -36,18 +36,17 @@ export const Navbar = () => {
       }`}
       data-testid="main-navbar"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-between">
         <button
           onClick={() => scrollTo("inicio")}
           className="flex items-center gap-2 group"
           data-testid="logo-button"
         >
-          <div className="w-10 h-10 bg-[#FFDE00] border-4 border-black rounded-lg flex items-center justify-center shadow-[3px_3px_0px_0px_#000] group-hover:rotate-12 transition-transform">
-            <Wifi className="w-5 h-5 text-black" strokeWidth={3} />
-          </div>
-          <span className="font-bebas text-3xl text-black leading-none">
-            INTER<span className="text-[#EF4444]">MAN</span>
-          </span>
+          <img
+            src="/interman_logo.webp"
+            alt="Interman · Internet Manzanillo"
+            className="h-16 sm:h-20 w-auto group-hover:scale-105 transition-transform"
+          />
         </button>
 
         <nav className="hidden lg:flex items-center gap-1" data-testid="desktop-nav">

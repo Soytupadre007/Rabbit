@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Zap, Phone, ArrowRight } from "lucide-react";
 
-const HERO_IMG = "/interman_hero.webp?v=2";
+const HERO_IMG = "/interman_hero.webp?v=3";
 
 const HERO_BG =
   "https://customer-assets.emergentagent.com/job_interman-animated/artifacts/qnoovvm1_ChatGPT%20Image%20May%2017%2C%202026%2C%2002_39_52%20PM.png";
@@ -157,10 +157,13 @@ export const Hero = () => {
           <motion.div
             animate={{ y: [-6, 6, -6] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className="absolute top-8 right-0 bg-[#EF4444] text-white border-4 border-black rounded-xl px-4 py-2 shadow-[6px_6px_0px_0px_#000] -rotate-6 z-20"
+            className="absolute top-4 right-0 sm:top-8 sm:right-2 bg-[#EF4444] text-white border-4 border-black rounded-xl px-4 py-2 shadow-[6px_6px_0px_0px_#000] -rotate-6 z-20 max-w-[180px] text-center"
           >
-            <div className="font-bebas text-xl leading-none">SIN</div>
-            <div className="font-bebas text-2xl leading-none">LÍMITES</div>
+            <div className="font-bebas text-xl leading-tight">
+              SIN LÍMITES
+              <br />
+              DE DESCARGAS
+            </div>
           </motion.div>
 
           <motion.div
