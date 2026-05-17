@@ -193,41 +193,191 @@ export const Plans = () => {
   return (
     <section
       id="planes"
-      className="relative bg-black flex justify-center overflow-hidden"
+      className="relative bg-black overflow-hidden"
       data-testid="plans-section"
     >
-      <div
-        className="relative w-full max-w-[1536px]"
-        style={{ aspectRatio: "1536 / 1024" }}
-      >
-        {/* Background image */}
-        <img
-          src="/planes_bg.webp"
-          alt="Planes Interman - Internet que impulsa"
-          className="absolute inset-0 w-full h-full object-cover"
-          data-testid="plans-bg-image"
-        />
+      {/* DESKTOP: Overlay design - matches the background image frames */}
+      <div className="hidden md:flex justify-center">
+        <div
+          className="relative w-full max-w-[1536px]"
+          style={{ aspectRatio: "1536 / 1024" }}
+        >
+          {/* Background image */}
+          <img
+            src="/planes_bg.webp"
+            alt="Planes Interman - Internet que impulsa"
+            className="absolute inset-0 w-full h-full object-cover"
+            data-testid="plans-bg-image"
+          />
 
-        {/* CTA → Contratar in PRECIO DE EQUIPOS strip - clickable area on the bottom */}
-        <button
-          onClick={() => goContact("ASESORIA")}
-          className="absolute z-20 cursor-pointer opacity-0"
-          style={{ left: "6%", width: "88%", top: "82%", height: "16%" }}
-          aria-label="Más información sobre equipos"
-          data-testid="equipment-info-btn"
-        />
+          {/* CTA → Contratar in PRECIO DE EQUIPOS strip */}
+          <button
+            onClick={() => goContact("ASESORIA")}
+            className="absolute z-20 cursor-pointer opacity-0"
+            style={{ left: "6%", width: "88%", top: "82%", height: "16%" }}
+            aria-label="Más información sobre equipos"
+            data-testid="equipment-info-btn"
+          />
 
-        {/* Plan content overlays */}
-        {PLANS.map((p, i) => (
-          <div
-            key={p.key}
-            className="absolute"
-            style={FRAMES[i]}
+          {/* Plan content overlays */}
+          {PLANS.map((p, i) => (
+            <div key={p.key} className="absolute" style={FRAMES[i]}>
+              <PlanContent plan={p} i={i} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* MOBILE: Clean stacked layout */}
+      <div className="md:hidden px-5 py-16 bg-gradient-to-b from-black via-[#0a0a1f] to-black">
+        <div className="text-center mb-2">
+          <span className="inline-block font-outfit font-bold uppercase text-xs tracking-widest text-white/70 border border-white/40 rounded-full px-3 py-1">
+            Elige tu plan
+          </span>
+        </div>
+        <h2 className="font-bebas text-5xl text-white text-center leading-none mt-4">
+          INTERNET QUE
+          <br />
+          <span
+            className="bg-clip-text text-transparent"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg,#00C2FF 0%,#FFD700 50%,#FF3D45 100%)",
+            }}
           >
-            <PlanContent plan={p} i={i} />
-          </div>
-        ))}
+            IMPULSA
+          </span>
+          <br />
+          <span className="text-2xl text-white/85 font-bebas">
+            lo que más importa
+          </span>
+        </h2>
+        <p className="text-center text-white/70 mt-3 font-outfit text-sm">
+          Nos adaptamos a tus necesidades. Selecciona el plan que mejor se ajuste.
+        </p>
+
+        <div className="mt-10 space-y-7">
+          {PLANS.map((p) => (
+            <MobilePlanCard key={p.key} plan={p} />
+          ))}
+        </div>
+
+        {/* Mobile equipment info */}
+        <div
+          className="mt-10 border-2 rounded-2xl p-5"
+          style={{
+            borderColor: "#FFD700",
+            boxShadow: "0 0 24px rgba(255,215,0,0.25)",
+          }}
+          data-testid="equipment-info-mobile"
+        >
+          <h4 className="font-bebas text-2xl text-[#FFD700] flex items-center gap-2">
+            <span className="text-white">$</span> PRECIO DE EQUIPOS
+          </h4>
+          <p className="font-outfit text-sm text-white/85 mt-2">
+            Los equipos pueden costar{" "}
+            <strong className="text-[#00C2FF]">$2,500</strong>,{" "}
+            <strong className="text-[#FFD700]">$2,900</strong> o{" "}
+            <strong className="text-[#FF3D45]">$3,800</strong> (incluye
+            instalación y resto del mes gratis).
+          </p>
+          <p className="font-outfit text-xs text-white/60 mt-2">
+            El precio depende de tu zona y la tecnología utilizada. Contáctanos
+            para saber cuál aplica a tu zona.
+          </p>
+        </div>
       </div>
     </section>
   );
 };
+
+// Mobile-only stacked plan card
+const MobilePlanCard = ({ plan }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    whileHover={{ scale: 1.02 }}
+    onClick={() => goContact(plan.key)}
+    style={{
+      borderColor: plan.color,
+      boxShadow: `0 0 28px rgba(${plan.colorRgb},0.35), inset 0 0 16px rgba(${plan.colorRgb},0.08)`,
+    }}
+    className="relative rounded-2xl border-2 bg-black p-6 cursor-pointer overflow-hidden"
+    data-testid={`${plan.testid}-mobile`}
+  >
+    {/* Badge */}
+    <div
+      className="inline-block font-outfit font-black text-xs uppercase tracking-wider px-3 py-1 rounded-md text-black"
+      style={{
+        backgroundColor: plan.color,
+        boxShadow: `0 0 14px rgba(${plan.colorRgb},0.6)`,
+      }}
+    >
+      Plan {plan.key}
+    </div>
+
+    <div className="mt-4 flex items-center gap-4">
+      <div
+        className="w-16 h-16 rounded-full overflow-hidden border-2 flex-shrink-0"
+        style={{
+          borderColor: plan.color,
+          boxShadow: `0 0 14px rgba(${plan.colorRgb},0.7)`,
+        }}
+      >
+        <img src={plan.img} alt={plan.key} className="w-full h-full object-cover" />
+      </div>
+      <div>
+        <div
+          className="font-bebas leading-none text-4xl"
+          style={{
+            color: plan.color,
+            textShadow: `0 0 12px rgba(${plan.colorRgb},0.8)`,
+          }}
+        >
+          {plan.speed}
+          <span className="text-white/90 text-lg ml-1">MEGAS</span>
+        </div>
+        <div className="font-outfit text-xs text-white/70 uppercase mt-1">
+          {plan.title}
+        </div>
+      </div>
+    </div>
+
+    <ul className="mt-4 space-y-2">
+      {plan.features.map((f) => (
+        <li key={f} className="flex items-start gap-2 text-sm text-white/85">
+          <span
+            className="mt-0.5 w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
+            style={{ backgroundColor: plan.color }}
+          >
+            <Check className="w-3 h-3 text-black" strokeWidth={4} />
+          </span>
+          {f}
+        </li>
+      ))}
+    </ul>
+
+    <div className="mt-5 flex items-end justify-between">
+      <div
+        className="font-bebas leading-none text-white"
+        style={{ textShadow: `0 0 12px rgba(${plan.colorRgb},0.85)` }}
+      >
+        <span className="text-base opacity-70 mr-1">$</span>
+        <span className="text-5xl">{plan.price}</span>
+        <span className="text-sm opacity-70 ml-1">/mes</span>
+      </div>
+      <button
+        onClick={(e) => { e.stopPropagation(); goContact(plan.key); }}
+        className="font-bebas text-base uppercase rounded-md px-5 py-2 text-black transition-all hover:scale-105 active:scale-95"
+        style={{
+          backgroundColor: plan.color,
+          boxShadow: `0 0 16px rgba(${plan.colorRgb},0.7), 0 3px 0 rgba(0,0,0,0.4)`,
+        }}
+        data-testid={`${plan.testid}-btn-mobile`}
+      >
+        Contratar
+      </button>
+    </div>
+  </motion.div>
+);

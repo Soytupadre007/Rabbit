@@ -18,7 +18,7 @@ export const Benefits = () => (
     className="relative bg-[#050b2e] overflow-hidden"
     data-testid="benefits-section"
   >
-    <div className="relative w-full">
+    <div className="relative w-full max-w-[1600px] mx-auto">
       <img
         src="/benefits_bg.webp?v=2"
         alt="Superando Barreras · Beneficios Interman"
