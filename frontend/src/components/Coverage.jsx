@@ -72,30 +72,34 @@ export const Coverage = () => {
   return (
     <section
       id="cobertura"
-      className="relative py-24 lg:py-28 px-4 sm:px-8 overflow-hidden"
+      className="relative py-24 lg:py-28 px-4 sm:px-8 overflow-hidden bg-[#02071f]"
       data-testid="coverage-section"
     >
-      {/* Background image: antena con vista de Manzanillo */}
+      {/* Background image: only behind the header area, sized to fit */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/coverage_bg.webp')" }}
-        aria-hidden="true"
-      />
-      {/* Dark gradient overlay for legibility */}
-      <div
-        className="absolute inset-0"
+        className="absolute top-0 left-0 right-0 h-[55%] bg-no-repeat bg-top"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(2,7,31,0.30) 0%, rgba(4,18,61,0.25) 50%, rgba(2,7,31,0.55) 100%)",
+          backgroundImage: "url('/coverage_bg.webp')",
+          backgroundSize: "min(1100px, 95%) auto",
+          backgroundPosition: "center top",
         }}
         aria-hidden="true"
       />
-      {/* Color tint for brand consistency */}
+      {/* Soft fade so image blends into the dark section bottom */}
       <div
-        className="absolute inset-0 mix-blend-multiply"
+        className="absolute top-0 left-0 right-0 h-[55%]"
         style={{
           background:
-            "radial-gradient(circle at 75% 35%, rgba(8,47,107,0.15) 0%, rgba(2,7,31,0.35) 75%)",
+            "linear-gradient(180deg, rgba(2,7,31,0.20) 0%, rgba(2,7,31,0.10) 40%, rgba(2,7,31,0.55) 80%, #02071f 100%)",
+        }}
+        aria-hidden="true"
+      />
+      {/* Side fades so the image edges blend into the dark section */}
+      <div
+        className="absolute top-0 left-0 right-0 h-[55%]"
+        style={{
+          background:
+            "linear-gradient(90deg, #02071f 0%, rgba(2,7,31,0.4) 8%, rgba(2,7,31,0) 18%, rgba(2,7,31,0) 82%, rgba(2,7,31,0.4) 92%, #02071f 100%)",
         }}
         aria-hidden="true"
       />
