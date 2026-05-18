@@ -166,12 +166,12 @@ const PlanContent = ({ plan, i }) => (
     {/* CTA */}
     <button
       onClick={(e) => { e.stopPropagation(); goContact(plan.key); }}
-      className="mt-[3%] w-full font-bebas uppercase tracking-wide rounded-md transition-all duration-200 group-hover:scale-110 group-hover:brightness-110 hover:scale-105 active:scale-95"
+      className="mt-[3%] mx-auto font-bebas uppercase tracking-wide rounded-md transition-all duration-200 group-hover:scale-110 group-hover:brightness-110 hover:scale-105 active:scale-95"
       style={{
         backgroundColor: plan.color,
         color: "#000",
-        fontSize: "clamp(11px, 1.1vw, 18px)",
-        padding: "clamp(6px, 0.8vw, 12px) clamp(8px, 1vw, 16px)",
+        fontSize: "clamp(14px, 1.5vw, 24px)",
+        padding: "clamp(5px, 0.7vw, 10px) clamp(10px, 1.4vw, 22px)",
         boxShadow: `0 0 18px rgba(${plan.colorRgb}, 0.7), 0 4px 0 rgba(0,0,0,0.4)`,
       }}
       data-testid={`${plan.testid}-btn`}

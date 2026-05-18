@@ -15,9 +15,24 @@ const ANTENNAS = [
 export const Benefits = () => (
   <section
     id="beneficios"
-    className="relative bg-[#050b2e] overflow-hidden"
+    className="relative flex justify-center overflow-hidden"
+    style={{
+      background:
+        "linear-gradient(180deg,#000746 0%,#000d50 22%,#001557 45%,#00174f 65%,#020f3f 82%,#010429 100%)",
+    }}
     data-testid="benefits-section"
   >
+    {/* Left fill gradient - fades into image edge */}
+    <div
+      className="hidden md:block flex-1 max-w-[400px] self-stretch"
+      style={{
+        background:
+          "linear-gradient(180deg,#000746 0%,#000d50 18%,#001557 42%,#00174f 62%,#020f3f 80%,#010429 100%)",
+        boxShadow: "inset -20px 0 30px -10px rgba(0,7,70,0.6)",
+      }}
+      aria-hidden="true"
+    />
+
     <div className="relative w-full max-w-[1600px] mx-auto">
       <img
         src="/benefits_bg.webp?v=2"
@@ -164,5 +179,16 @@ export const Benefits = () => (
         </motion.div>
       </motion.div>
     </div>
+
+    {/* Right fill gradient - matches image dark tones */}
+    <div
+      className="hidden md:block flex-1 max-w-[400px] self-stretch"
+      style={{
+        background:
+          "linear-gradient(180deg,#0a1b66 0%,#001e6d 18%,#001557 38%,#001a4a 60%,#020f3f 80%,#020626 100%)",
+        boxShadow: "inset 20px 0 30px -10px rgba(0,7,70,0.6)",
+      }}
+      aria-hidden="true"
+    />
   </section>
 );
