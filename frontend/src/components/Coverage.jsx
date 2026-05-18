@@ -73,12 +73,33 @@ export const Coverage = () => {
     <section
       id="cobertura"
       className="relative py-24 lg:py-28 px-4 sm:px-8 overflow-hidden"
-      style={{
-        background:
-          "radial-gradient(circle at 70% 30%, #082f6b 0%, #04123d 50%, #02071f 100%)",
-      }}
       data-testid="coverage-section"
     >
+      {/* Background image: antena con vista de Manzanillo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/coverage_bg.webp')" }}
+        aria-hidden="true"
+      />
+      {/* Dark gradient overlay for legibility */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2,7,31,0.78) 0%, rgba(4,18,61,0.7) 50%, rgba(2,7,31,0.92) 100%)",
+        }}
+        aria-hidden="true"
+      />
+      {/* Color tint for brand consistency */}
+      <div
+        className="absolute inset-0 mix-blend-multiply"
+        style={{
+          background:
+            "radial-gradient(circle at 75% 35%, rgba(8,47,107,0.4) 0%, rgba(2,7,31,0.85) 75%)",
+        }}
+        aria-hidden="true"
+      />
+
       {/* Decorative dots */}
       <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />
 
