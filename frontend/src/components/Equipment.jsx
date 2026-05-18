@@ -13,10 +13,78 @@ const tiers = [
 
 export const Equipment = () => (
   <section
-    className="py-24 lg:py-32 px-4 sm:px-8 bg-white relative overflow-hidden"
+    className="py-24 lg:py-32 px-4 sm:px-8 relative overflow-hidden bg-[#FFDE00]"
     data-testid="equipment-section"
   >
-    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    {/* Comic burst sunburst rays (rotating) */}
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        background:
+          "repeating-conic-gradient(from 0deg at 50% 50%, #FFDE00 0deg 12deg, #FFC700 12deg 24deg)",
+        opacity: 0.65,
+        animation: "burstSpin 60s linear infinite",
+      }}
+      aria-hidden="true"
+    />
+    {/* Secondary burst layer reverse */}
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        background:
+          "repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 30deg, rgba(0,0,0,0.07) 30deg 32deg)",
+        animation: "burstSpinReverse 90s linear infinite",
+      }}
+      aria-hidden="true"
+    />
+    {/* Halftone dot pattern */}
+    <div
+      className="absolute inset-0 pointer-events-none opacity-25"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle, #000 2px, transparent 2.5px)",
+        backgroundSize: "20px 20px",
+        animation: "halftoneShift 6s linear infinite",
+      }}
+      aria-hidden="true"
+    />
+    {/* Soft center glow */}
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        background:
+          "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.5) 0%, transparent 55%)",
+      }}
+      aria-hidden="true"
+    />
+
+    {/* Floating comic stickers */}
+    <motion.div
+      animate={{ y: [-6, 6, -6], rotate: [-8, 8, -8] }}
+      transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+      className="absolute top-10 left-6 sm:left-12 z-10 bg-[#EF4444] text-white font-bebas text-2xl sm:text-3xl uppercase border-4 border-black rounded-lg px-4 py-2 shadow-[6px_6px_0_#000] -rotate-12 hidden sm:block"
+      aria-hidden="true"
+    >
+      ¡POW!
+    </motion.div>
+    <motion.div
+      animate={{ y: [6, -6, 6], rotate: [10, -8, 10] }}
+      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      className="absolute top-16 right-6 sm:right-12 z-10 bg-[#06B6D4] text-black font-bebas text-2xl sm:text-3xl uppercase border-4 border-black rounded-lg px-4 py-2 shadow-[6px_6px_0_#000] rotate-12 hidden sm:block"
+      aria-hidden="true"
+    >
+      ¡ZAP!
+    </motion.div>
+    <motion.div
+      animate={{ y: [-8, 8, -8] }}
+      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      className="absolute bottom-10 right-12 z-10 bg-black text-[#FFDE00] font-bebas text-xl sm:text-2xl uppercase border-4 border-black rounded-lg px-4 py-2 shadow-[6px_6px_0_#EF4444] rotate-6 hidden md:block"
+      aria-hidden="true"
+    >
+      ¡BOOM!
+    </motion.div>
+
+    <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         whileInView={{ opacity: 1, x: 0 }}

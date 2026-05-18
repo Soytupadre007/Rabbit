@@ -72,6 +72,20 @@ body {
   50%      { filter: drop-shadow(0 0 12px rgba(180, 235, 255, 1)); }
 }
 
+/* Superhero comic burst rays animation */
+@keyframes burstSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes burstSpinReverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes halftoneShift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
 /* Custom selection */
 ::selection {
     background: #FFDE00;
