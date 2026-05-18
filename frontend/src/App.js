@@ -21,8 +21,8 @@ const Home = () => (
     <Hero />
     <MarqueeTicker />
     <Benefits />
-    <Plans />
     <MarqueeYellow />
+    <Plans />
     <Equipment />
     <Coverage />
     <Contact />
