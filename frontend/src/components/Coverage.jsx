@@ -86,7 +86,7 @@ export const Coverage = () => {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(2,7,31,0.78) 0%, rgba(4,18,61,0.7) 50%, rgba(2,7,31,0.92) 100%)",
+            "linear-gradient(180deg, rgba(2,7,31,0.30) 0%, rgba(4,18,61,0.25) 50%, rgba(2,7,31,0.55) 100%)",
         }}
         aria-hidden="true"
       />
@@ -95,7 +95,7 @@ export const Coverage = () => {
         className="absolute inset-0 mix-blend-multiply"
         style={{
           background:
-            "radial-gradient(circle at 75% 35%, rgba(8,47,107,0.4) 0%, rgba(2,7,31,0.85) 75%)",
+            "radial-gradient(circle at 75% 35%, rgba(8,47,107,0.15) 0%, rgba(2,7,31,0.35) 75%)",
         }}
         aria-hidden="true"
       />
