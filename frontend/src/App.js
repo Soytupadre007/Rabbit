@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import { Navbar } from "@/components/Navbar";
 import { MarqueeTicker } from "@/components/Marquee";
+import { MarqueeYellow } from "@/components/MarqueeYellow";
 import { Hero } from "@/components/Hero";
 import { Benefits } from "@/components/Benefits";
 import { Plans } from "@/components/Plans";
@@ -21,6 +22,7 @@ const Home = () => (
     <MarqueeTicker />
     <Benefits />
     <Plans />
+    <MarqueeYellow />
     <Equipment />
     <Coverage />
     <Contact />
